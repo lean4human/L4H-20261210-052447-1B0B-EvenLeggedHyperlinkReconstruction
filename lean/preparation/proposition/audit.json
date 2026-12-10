@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At N = 0 the carrier is empty and its only finset is ∅. At N = 1 the finsets are ∅ and the singleton carrier.",
+      "clause": "finite-powerset-domain",
+      "conclusion": "The domain supplies both the block I used in the transform and the block A at which the reconstruction is evaluated.",
+      "definitions": "A finset of Fin N is a subset of a finite N-element carrier. Relabeling its elements gives the displayed powerset of Ω_N.",
+      "dependencies": "Mathlib supplies Fin, Finset and the real numbers. The correspondence uses a relabeling of the finite carrier and a powerset represented by finsets.",
+      "hypotheses": "Every such set function is in the quantified domain. The two subsequent predicates govern when reconstruction is required.",
+      "nonvacuity": "Every finite carrier admits the zero function. A two-element carrier also admits a function equal to one on both singleton subsets and zero at both endpoints.",
+      "quantifiers": "After choosing the coefficient family, the proposition ranges over every natural N and every real-valued set function on the N-party system.",
+      "scope_and_credit": "The paper discusses pure-state subsystem entropies on subsets. The frozen manuscript explicitly uses the all-real-set-function formulation of TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The powerset includes B = ∅ and B = I. The condition B ⊆ I makes cardinal subtraction agree with ordinary nonnegative subtraction.",
+      "clause": "alternating-hyperlink-transform",
+      "conclusion": "The alternating sum produces the real coefficient J_I(S) that multiplies the appropriate leg factor in the inverse reconstruction.",
+      "definitions": "I.powerset agrees with B ⊆ I and the cardinality of B is subtracted from the cardinality of I in the exponent of minus one.",
+      "dependencies": "The local definition uses Mathlib finite sums, finset powersets, cardinalities and real powers by natural exponents.",
+      "hypotheses": "The definition accepts all real functions on finsets. Empty-set normalization and complement symmetry enter only in the reconstruction proposition.",
+      "nonvacuity": "For a singleton block the formula gives S(I) minus S(∅), which can be nonzero for a normalized complement-symmetric input with two parties.",
+      "quantifiers": "For each real set function S and block I, the summation variable B ranges over every subset of I.",
+      "scope_and_credit": "The definition follows equation (5) of Santalla, Singha Roy, Sierra and Rodríguez-Laguna. It replaces the source summation letter A by B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Only positive even rows with p at most m enter the identity. The zero assignments on unused rows and beyond the leg-count range respect the displayed laws.",
+      "clause": "universal-rational-family",
+      "conclusion": "The target asks for existence of a rational family independent of system size and valid for every admissible S and every A.",
+      "definitions": "The two natural arguments of L are the rank m and the number p of legs inside the block. L takes values in ℚ.",
+      "dependencies": "The existence binder and rational domain occur directly in the frozen target. The claimed family is supplied by the separately fixed upstream proof.",
+      "hypotheses": "The conditions on S apply after L has been chosen. The target does not permit choosing different families for different states or different sizes.",
+      "nonvacuity": "For two parties the rank-two term is present and a normalized complement-symmetric function can take a nonzero value on each singleton.",
+      "quantifiers": "The existential family L is chosen before N, S and A, and the same family is subject to both laws and the reconstruction for every input.",
+      "scope_and_credit": "Equation (B3) and the paragraph below it ask for size-independent factors. The rational domain is the stronger choice stated in the frozen formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 0 the endpoint equations agree. If p > m, the reflection sends p to zero and forces L m p to vanish.",
+      "clause": "endpoint-zero-and-reflection",
+      "conclusion": "A hyperlink entirely on either side contributes zero. Exchanging A with its complement preserves the factor of each hyperlink.",
+      "definitions": "Lean natural subtraction m - p is the displayed max(m−p, 0). For physical leg counts it is the number of legs outside A.",
+      "dependencies": "Mathlib natural subtraction supplies the truncated index convention. The real-valued summand uses the canonical coercion of the rational factors.",
+      "hypotheses": "The laws constrain the chosen rational family independently of the normalized and complement-symmetric function being reconstructed.",
+      "nonvacuity": "At m = 2 and p = 1 reflection fixes p and neither endpoint equation forces that interior coefficient to vanish.",
+      "quantifiers": "Both endpoint equations apply for every m. The reflection equation applies for every natural pair m and p.",
+      "scope_and_credit": "Appendix B states zero endpoints after (B2) and symmetry after (B3) for the physical even ranks. The manuscript extends those laws to total natural indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Setting A to the empty set in the complement equality gives S on the full carrier equal to zero. This also holds when the carrier is empty.",
+      "clause": "normalized-complement-symmetric-input",
+      "conclusion": "The hypotheses suffice in the target for the one family L to reconstruct all values of S in that system.",
+      "definitions": "In Finset (Fin N), ∅ is the empty subsystem and Aᶜ is the complement relative to the whole N-element carrier.",
+      "dependencies": "The Lean statement uses Mathlib finset complementation. The equality of complementary entropy spectra by the Schmidt decomposition justifies the physical specialization in prose.",
+      "hypotheses": "Both properties are explicit hypotheses. The pure-state specialization has them by zero entropy on the empty subsystem and equality of complementary entropies.",
+      "nonvacuity": "For two parties the real function with value one on each singleton and zero on the empty and full subsets satisfies both hypotheses.",
+      "quantifiers": "For each N and S the target assumes a single empty-set equality and a complement equality for every subset A before asserting reconstruction for every A.",
+      "scope_and_credit": "At Appendix B page 11 the authors describe complement symmetry for pure states. The manuscript and upstream target quantify over the larger real-function class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rank-zero term is excluded, as in the positive-rank grouping (B3). For A empty or full every weight is zero. There are no terms when N is zero or one.",
+      "clause": "even-hyperlink-reconstruction",
+      "conclusion": "The equality reconstructs S A from the weighted J_I(S) sum, with the same sign convention for J as in equation (5).",
+      "definitions": "The filtered powerset of Finset.univ enumerates every nonempty even I once. The summand uses rank I.card and the inside leg count (I ∩ A).card.",
+      "dependencies": "The right-hand side uses the earlier hyperlink definition, Mathlib finset filtering and intersection, and the coercion from rational coefficients to ℝ.",
+      "hypotheses": "Empty-set normalization and complementary symmetry apply to S, and the endpoint laws of the same coefficient family apply inside the sum.",
+      "nonvacuity": "For two parties and singleton A, the full two-party hyperlink is a nonempty even term and its inside leg count is one.",
+      "quantifiers": "For the previously chosen L and every N and admissible S, the equality is required separately for every subset A.",
+      "scope_and_credit": "The authors conjecture the even-legged equality in (B2)–(B3) and report testing through nine parties. The fixed TrureTuring result supplies the universal proof for this formulation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "adcf5aaca38d15f41c0904e2e053ffaafe21e8af3537eb9ba11b1ca7cf67d21f",
+  "repository": "lean4human/L4H-20261210-052447-1B0B-EvenLeggedHyperlinkReconstruction",
+  "reviewer_operation": "site-review-lSKBdJBN6CqWsPgbXeUikskqZaS7mh1xYl6ME6B-PO4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover every obligation in the frozen statement, from the finite powerset and alternating transform through the rational family, endpoint and reflection laws, both input hypotheses, and exact reconstruction on every block. Equations (5), (B2) and (B3) and the Appendix B prose fix the paper interpretation. The frozen assumptions disclose the abstract real-function scope and the natural-index extension. The paper reports finite checks and the separate fixed theorem proves the abstract claim.",
+  "source_digest": "d67736f233435b93dc9d81c15a92c8dde86f24b728885d3c09ecb81c683f9888",
+  "target_id": "proposition"
+}

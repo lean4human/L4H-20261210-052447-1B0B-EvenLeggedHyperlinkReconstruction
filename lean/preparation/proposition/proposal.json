@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For any $N\\in\\mathbb N$, let $\\Omega_N=\\{1,\\ldots,N\\}$, with $\\Omega_0=\\varnothing$. For a real-valued set function $S\\colon\\mathcal P(\\Omega_N)\\to\\mathbb R$, define its hyperlink coefficient at $I\\subseteq\\Omega_N$ by",
+      "id": "finite-powerset-domain",
+      "lean_fragment": "∀ (N : ℕ) (S : Finset (Fin N) → ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "J_I(S)=\\sum_{B\\subseteq I}(-1)^{|I|-|B|}S(B).",
+      "id": "alternating-hyperlink-transform",
+      "lean_fragment": "∑ B ∈ I.powerset, (-1 : ℝ) ^ (I.card - B.card) * S B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a single family of rational coefficients $\\Lambda_{m,p}$, indexed by $m,p\\in\\mathbb N$",
+      "id": "universal-rational-family",
+      "lean_fragment": "∃ L : ℕ → ℕ → ℚ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $\\Lambda_{m,0}=\\Lambda_{m,m}=0$ and $\\Lambda_{m,p}=\\Lambda_{m,\\max(m-p,0)}$",
+      "id": "endpoint-zero-and-reflection",
+      "lean_fragment": "(∀ m, L m 0 = 0 ∧ L m m = 0) ∧\n    (∀ m p, L m p = L m (m - p))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every $S$ satisfying $S(\\varnothing)=0$ and $S(\\Omega_N\\setminus A)=S(A)$ for all $A\\subseteq\\Omega_N$",
+      "id": "normalized-complement-symmetric-input",
+      "lean_fragment": "S ∅ = 0 → (∀ A, S Aᶜ = S A) → ∀ A,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and every block $A\\subseteq\\Omega_N$, one has\n\n$$\nS(A)=\\sum_{\\substack{\\varnothing\\ne I\\subseteq\\Omega_N\\\\ 2\\mid |I|}}\n\\Lambda_{|I|,\\,|I\\cap A|}\\,J_I(S)?\n$$",
+      "id": "even-hyperlink-reconstruction",
+      "lean_fragment": "S A =\n          ∑ I ∈ (Finset.univ : Finset (Fin N)).powerset.filter\n              (fun I => Even I.card ∧ I ≠ ∅),\n            (L I.card (I ∩ A).card : ℝ) * evenLeggedHyperlink S I",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9405609ca80f8955264a9d4c029b37116dba574a",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states an exact even-ranked reconstruction for normalized complement-symmetric real set functions, with one rational family for all finite sizes. Pure-state entropies satisfy the two hypotheses by the empty subsystem convention and the Schmidt decomposition.",
+      "credit": "Santalla, Singha Roy, Sierra, and Rodríguez-Laguna introduced the transform in equation (5) and conjectured the reconstruction in (B2)–(B3). They report checks through nine parties. The fixed TrureTuring result proves the abstract rational reconstruction.",
+      "motivation": "For a positive number of parties, the nonempty even-ranked hyperlinks are as numerous as the independent bipartition entropies. Universal factors would recover all these entropies with weights determined by the rank and the inside leg count alone.",
+      "statement": "For any $N\\in\\mathbb N$, let $\\Omega_N=\\{1,\\ldots,N\\}$, with $\\Omega_0=\\varnothing$. For a real-valued set function $S\\colon\\mathcal P(\\Omega_N)\\to\\mathbb R$, define its hyperlink coefficient at $I\\subseteq\\Omega_N$ by\n\n$$\nJ_I(S)=\\sum_{B\\subseteq I}(-1)^{|I|-|B|}S(B).\n$$\n\nDoes there exist a single family of rational coefficients $\\Lambda_{m,p}$, indexed by $m,p\\in\\mathbb N$, with $\\Lambda_{m,0}=\\Lambda_{m,m}=0$ and $\\Lambda_{m,p}=\\Lambda_{m,\\max(m-p,0)}$, such that for every $N$, every $S$ satisfying $S(\\varnothing)=0$ and $S(\\Omega_N\\setminus A)=S(A)$ for all $A\\subseteq\\Omega_N$, and every block $A\\subseteq\\Omega_N$, one has\n\n$$\nS(A)=\\sum_{\\substack{\\varnothing\\ne I\\subseteq\\Omega_N\\\\ 2\\mid |I|}}\n\\Lambda_{|I|,\\,|I\\cap A|}\\,J_I(S)?\n$$",
+      "title": "Universal leg factors for even-legged entanglement reconstruction"
+    },
+    "zh": {
+      "contribution": "冻结命题要求同一族有理腿因子为所有有限大小上空集取零且互补对称的实值集合函数给出精确重建。纯态子系统熵因空子系统熵为零和施密特分解而满足这两个假设。",
+      "credit": "Santalla、Singha Roy、Sierra 和 Rodríguez-Laguna 在式 (5) 定义变换，在式 (B2)–(B3) 提出重建猜想，并报告核验至九方。固定 TrureTuring 声明证明了抽象的有理重建命题。",
+      "motivation": "方数为正时，非空偶数秩超链的数目与独立二分熵的数目相同。若腿因子通用，重建完整熵向量时，每个权重只由超链秩和落在块内的腿数决定。",
+      "statement": "对任意 $N\\in\\mathbb N$，令 $\\Omega_N=\\{1,\\ldots,N\\}$，其中 $\\Omega_0=\\varnothing$。对实值集合函数 $S\\colon\\mathcal P(\\Omega_N)\\to\\mathbb R$，定义 $I\\subseteq\\Omega_N$ 的超链系数为\n\n$$\nJ_I(S)=\\sum_{B\\subseteq I}(-1)^{|I|-|B|}S(B).\n$$\n\n是否存在同一族有理系数 $\\Lambda_{m,p}$，其中 $m,p\\in\\mathbb N$，满足 $\\Lambda_{m,0}=\\Lambda_{m,m}=0$ 和 $\\Lambda_{m,p}=\\Lambda_{m,\\max(m-p,0)}$，使得对每个 $N$、每个满足 $S(\\varnothing)=0$ 且对所有 $A\\subseteq\\Omega_N$ 有 $S(\\Omega_N\\setminus A)=S(A)$ 的函数 $S$，以及每个子系统 $A\\subseteq\\Omega_N$，都有\n\n$$\nS(A)=\\sum_{\\substack{\\varnothing\\ne I\\subseteq\\Omega_N\\\\ 2\\mid |I|}}\n\\Lambda_{|I|,\\,|I\\cap A|}\\,J_I(S)?\n$$",
+      "title": "偶数腿纠缠超链重建的通用腿因子猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-052447-1B0B-EvenLeggedHyperlinkReconstruction",
+  "review_scope": {
+    "boundary_cases": "When N is zero or one, the hypotheses force S to vanish and the even nonempty sum is empty. The endpoint laws handle the empty and full blocks for every N, and natural subtraction handles indices p > m.",
+    "correspondence": {
+      "conclusion": "There is one rational family satisfying zero endpoints and reflection, whose weighted nonempty even-ranked hyperlink sum equals S on every block of every admissible system.",
+      "correspondence": "Finset powersets enumerate the subsets in the manuscript, and Fin N represents the N-element set up to relabeling. The rank predicate and intersection cardinality give the two summation indices of (B2).",
+      "definitions": "The alternating subset transform J uses the exponent |I| minus |B|. The two leg-factor arguments are the rank and the size of the intersection with the desired block.",
+      "hypotheses": "The target uses real set functions vanishing at the empty set and invariant under finite complementation. Pure-state entropy has those properties.",
+      "reviewer": "site-review-lSKBdJBN6CqWsPgbXeUikskqZaS7mh1xYl6ME6B-PO4",
+      "scope": "The paper poses the pure-state reconstruction. The frozen formulation extends the inputs to all real set functions with the two stated properties and uses rational coefficients on all natural pairs. The fixed TrureTuring proof covers this extended statement.",
+      "source_statement": "The source is arXiv:2601.17926v2, equation (5) on page 2 and Appendix B, equations (B2)–(B3) and the discussion on pages 10–11. The latter asks for size-independent leg factors and reports tests through nine parties."
+    },
+    "dependencies": "The target imports Mathlib and defines its own alternating transform. Pure-state specialization uses the Schmidt decomposition in the mathematical reading. The proof citation uses the fixed TrureTuring result.",
+    "domains": "The ambient carriers are finite, including size zero. The functions are real-valued on their powersets, the coefficients are rational, and their two arguments are natural numbers.",
+    "nonvacuity": "A two-party real function that takes value one on both singleton subsets and zero on the empty and full subsets satisfies the hypotheses and has a nonzero value to reconstruct.",
+    "preparer": "site-publication-9405609ca80f8955264a9d4c029b37116dba574a",
+    "reviewer": "site-review-lSKBdJBN6CqWsPgbXeUikskqZaS7mh1xYl6ME6B-PO4",
+    "source_sha256": "d67736f233435b93dc9d81c15a92c8dde86f24b728885d3c09ecb81c683f9888",
+    "target_digest": "01345b2c3eb648bc1a3fb7e2d20b46254dd017b9cc72eb7e559360cb037f8822"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Silvia N. Santalla",
+      "Sudipto Singha Roy",
+      "Germán Sierra",
+      "Javier Rodríguez-Laguna"
+    ],
+    "locator": "arXiv:2601.17926v2. §II, p. 2, Eq. (5) defines the hyperlink transform. Appendix B, pp. 9–11, especially pp. 10–11, Eqs. (B2)–(B3) and the paragraphs following (B3) and (B5), state the reconstruction conjecture, including the independence of the leg factors from N.",
+    "path": "README.md",
+    "prior_credit": "Santalla, Singha Roy, Sierra, and Rodríguez-Laguna give initial leg factors in (B5) and report checks through N = 9. TrureTuring proves the reconstruction identity for every N and every normalized complement-symmetric real set function in D5.S3.Quantum.Information.EvenLeggedHyperlinkReconstruction.result at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+    "revision": "9405609ca80f8955264a9d4c029b37116dba574a",
+    "sha256": "d67736f233435b93dc9d81c15a92c8dde86f24b728885d3c09ecb81c683f9888"
+  },
+  "source_digest": "d67736f233435b93dc9d81c15a92c8dde86f24b728885d3c09ecb81c683f9888",
+  "sources": {
+    "README.md": {
+      "sha256": "d67736f233435b93dc9d81c15a92c8dde86f24b728885d3c09ecb81c683f9888"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The inclusion-exclusion coefficient in equation (5). -/\nnoncomputable def evenLeggedHyperlink {α : Type*} [DecidableEq α]\n    (S : Finset α → ℝ) (I : Finset α) : ℝ :=\n  ∑ B ∈ I.powerset, (-1 : ℝ) ^ (I.card - B.card) * S B\n\n/-- A single rational family gives the reconstruction in equation (B2). -/\ndef wishpool_target_prop : Prop :=\n  ∃ L : ℕ → ℕ → ℚ,\n    (∀ m, L m 0 = 0 ∧ L m m = 0) ∧\n    (∀ m p, L m p = L m (m - p)) ∧\n    ∀ (N : ℕ) (S : Finset (Fin N) → ℝ),\n      S ∅ = 0 → (∀ A, S Aᶜ = S A) → ∀ A,\n        S A =\n          ∑ I ∈ (Finset.univ : Finset (Fin N)).powerset.filter\n              (fun I => Even I.card ∧ I ≠ ∅),\n            (L I.card (I ∩ A).card : ℝ) * evenLeggedHyperlink S I\n",
+    "state": "preparing",
+    "target_digest": "01345b2c3eb648bc1a3fb7e2d20b46254dd017b9cc72eb7e559360cb037f8822"
+  },
+  "target_id": "proposition"
+}
