@@ -24,6 +24,30 @@
           "value": "参与方数为正时，非空偶数腿超链与非平凡二分切分数量相同，其中互补切分只计一次。通用腿因子使不同系统大小都能用这些超链系数重建完整的熵向量。"
         }
       },
+      "review": {
+        "boundary_cases": "When N is zero or one, the hypotheses force S to vanish and the even nonempty sum is empty. The endpoint laws handle the empty and full blocks for every N, and natural subtraction handles indices p > m.",
+        "correspondence": {
+          "conclusion": "There is one rational family satisfying zero endpoints and reflection, whose weighted nonempty even-ranked hyperlink sum equals S on every block of every admissible system.",
+          "correspondence": "Finset powersets enumerate the subsets in the manuscript, and Fin N represents the N-element set up to relabeling. The rank predicate and intersection cardinality give the two summation indices of (B2).",
+          "definitions": "The alternating subset transform J uses the exponent |I| minus |B|. The two leg-factor arguments are the rank and the size of the intersection with the desired block.",
+          "hypotheses": "The target uses real set functions vanishing at the empty set and invariant under finite complementation. Pure-state entropy has those properties.",
+          "reviewer": "site-review-lSKBdJBN6CqWsPgbXeUikskqZaS7mh1xYl6ME6B-PO4",
+          "scope": "The paper poses the pure-state reconstruction. The frozen formulation extends the inputs to all real set functions with the two stated properties and uses rational coefficients on all natural pairs. The fixed TrureTuring proof covers this extended statement.",
+          "source_statement": "The source is arXiv:2601.17926v2, equation (5) on page 2 and Appendix B, equations (B2)–(B3) and the discussion on pages 10–11. The latter asks for size-independent leg factors and reports tests through nine parties."
+        },
+        "dependencies": "The target imports Mathlib and defines its own alternating transform. Pure-state specialization uses the Schmidt decomposition in the mathematical reading. The proof citation uses the fixed TrureTuring result.",
+        "domains": "The ambient carriers are finite, including size zero. The functions are real-valued on their powersets, the coefficients are rational, and their two arguments are natural numbers.",
+        "evidence": {
+          "audit_sha256": "81a0bb72eb2accf6b19b7d050507217c63fd70bc13a75f0ea4489bdce955763b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "adcf5aaca38d15f41c0904e2e053ffaafe21e8af3537eb9ba11b1ca7cf67d21f"
+        },
+        "nonvacuity": "A two-party real function that takes value one on both singleton subsets and zero on the empty and full subsets satisfies the hypotheses and has a nonzero value to reconstruct.",
+        "preparer": "site-publication-9405609ca80f8955264a9d4c029b37116dba574a",
+        "reviewer": "site-review-lSKBdJBN6CqWsPgbXeUikskqZaS7mh1xYl6ME6B-PO4",
+        "source_sha256": "d67736f233435b93dc9d81c15a92c8dde86f24b728885d3c09ecb81c683f9888",
+        "target_digest": "01345b2c3eb648bc1a3fb7e2d20b46254dd017b9cc72eb7e559360cb037f8822"
+      },
       "source": {
         "authors": [
           "Silvia N. Santalla",
@@ -37,7 +61,7 @@
         "revision": "9405609ca80f8955264a9d4c029b37116dba574a",
         "sha256": "d67736f233435b93dc9d81c15a92c8dde86f24b728885d3c09ecb81c683f9888"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "01345b2c3eb648bc1a3fb7e2d20b46254dd017b9cc72eb7e559360cb037f8822"
     }
   }
