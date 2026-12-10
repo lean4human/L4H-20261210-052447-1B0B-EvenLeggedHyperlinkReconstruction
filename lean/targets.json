@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-052447-1B0B-EvenLeggedHyperlinkReconstruction",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For any $N\\in\\mathbb N$, let $\\Omega_N=\\{1,\\ldots,N\\}$, with $\\Omega_0=\\varnothing$. For a real-valued set function $S\\colon\\mathcal P(\\Omega_N)\\to\\mathbb R$, define its hyperlink coefficient at $I\\subseteq\\Omega_N$ by\n\n$$\nJ_I(S)=\\sum_{B\\subseteq I}(-1)^{|I|-|B|}S(B).\n$$\n\nDoes there exist a single family of rational coefficients $\\Lambda_{m,p}$, indexed by $m,p\\in\\mathbb N$, with $\\Lambda_{m,0}=\\Lambda_{m,m}=0$ and $\\Lambda_{m,p}=\\Lambda_{m,\\max(m-p,0)}$, such that for every $N$, every $S$ satisfying $S(\\varnothing)=0$ and $S(\\Omega_N\\setminus A)=S(A)$ for all $A\\subseteq\\Omega_N$, and every block $A\\subseteq\\Omega_N$, one has\n\n$$\nS(A)=\\sum_{\\substack{\\varnothing\\ne I\\subseteq\\Omega_N\\\\ 2\\mid |I|}}\n\\Lambda_{|I|,\\,|I\\cap A|}\\,J_I(S)?\n$$",
+          "title": "Universal leg factors for even-legged entanglement reconstruction",
+          "value": "For a positive number of parties, there are as many nonempty even-ranked hyperlinks as nontrivial bipartitions counted up to complementation. A universal family reconstructs the full entropy vector from these coefficients at every system size."
+        },
+        "zh": {
+          "statement": "对任意 $N\\in\\mathbb N$，令 $\\Omega_N=\\{1,\\ldots,N\\}$，其中 $\\Omega_0=\\varnothing$。对实值集合函数 $S\\colon\\mathcal P(\\Omega_N)\\to\\mathbb R$，定义 $I\\subseteq\\Omega_N$ 的超链系数为\n\n$$\nJ_I(S)=\\sum_{B\\subseteq I}(-1)^{|I|-|B|}S(B).\n$$\n\n是否存在同一族有理系数 $\\Lambda_{m,p}$，其中 $m,p\\in\\mathbb N$，满足 $\\Lambda_{m,0}=\\Lambda_{m,m}=0$ 和 $\\Lambda_{m,p}=\\Lambda_{m,\\max(m-p,0)}$，使得对每个 $N$、每个满足 $S(\\varnothing)=0$ 且对所有 $A\\subseteq\\Omega_N$ 有 $S(\\Omega_N\\setminus A)=S(A)$ 的函数 $S$，以及每个子系统 $A\\subseteq\\Omega_N$，都有\n\n$$\nS(A)=\\sum_{\\substack{\\varnothing\\ne I\\subseteq\\Omega_N\\\\ 2\\mid |I|}}\n\\Lambda_{|I|,\\,|I\\cap A|}\\,J_I(S)?\n$$",
+          "title": "偶数腿纠缠超链重建的通用腿因子猜想",
+          "value": "参与方数为正时，非空偶数腿超链与非平凡二分切分数量相同，其中互补切分只计一次。通用腿因子使不同系统大小都能用这些超链系数重建完整的熵向量。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Silvia N. Santalla",
+          "Sudipto Singha Roy",
+          "Germán Sierra",
+          "Javier Rodríguez-Laguna"
+        ],
+        "locator": "arXiv:2601.17926v2. §II, p. 2, Eq. (5) defines the hyperlink transform. Appendix B, pp. 9–11, especially pp. 10–11, Eqs. (B2)–(B3) and the paragraphs following (B3) and (B5), state the reconstruction conjecture, including the independence of the leg factors from N.",
+        "path": "README.md",
+        "prior_credit": "Santalla, Singha Roy, Sierra, and Rodríguez-Laguna give initial leg factors in (B5) and report checks through N = 9. TrureTuring proves the reconstruction identity for every N and every normalized complement-symmetric real set function in D5.S3.Quantum.Information.EvenLeggedHyperlinkReconstruction.result at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+        "revision": "9405609ca80f8955264a9d4c029b37116dba574a",
+        "sha256": "d67736f233435b93dc9d81c15a92c8dde86f24b728885d3c09ecb81c683f9888"
+      },
+      "state": "preparing",
+      "target_digest": "01345b2c3eb648bc1a3fb7e2d20b46254dd017b9cc72eb7e559360cb037f8822"
+    }
+  }
 }
